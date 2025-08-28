@@ -1,43 +1,51 @@
 @use "../globals" as gb;
+@use "../utils" as u;
 
-nav {
-  background-color: transparent; 
+.navbar {
+  background-color: transparent;
   padding: 1rem 2rem;
-  position: sticky; 
+  position: sticky;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000; 
-  
-  > div {
+  z-index: 1000;
+
+  &__container {
     display: grid;
     grid-template-columns: 35% 40% 25%;
     align-items: center;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding: 1rem 0;
     max-width: 1440px;
     margin: 0 auto;
     border-bottom: 1px solid #ffffff1a;
-  }
-  
-  // Logo
-  > div > div:first-child {
-    img {
-      height: 35px;
-      width: auto;
-      cursor: pointer;
-      justify-self: start;
+
+    @include u.allMobile {
+      grid-template-columns: 1fr auto;
     }
   }
 
-  // Menu items
-  > div > div:nth-child(2) {
+  // Logo
+  &__logo img {
+    height: 35px;
+    width: auto;
+    cursor: pointer;
+  }
+
+  &__menu {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 4rem;
 
-    p {
-      font-size: 0.9rem;
+    @include u.tablet {
+      gap: 1.5rem;
+    }
+
+    @include u.smallDesktop {
+      gap: 1rem;
+    }
+
+    &-item {
+      font-size: 1rem; // base desktop size (~16px)
       letter-spacing: 1.5px;
       font-weight: 600;
       text-transform: uppercase;
@@ -46,20 +54,69 @@ nav {
       transition: color 0.3s ease;
 
       &:hover {
-        color: #d87d4a;
+        color: gb.$light-orange;
+      }
+    }
+
+    // Mobile hidden
+    @include u.allMobile {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: gb.$secondary-color;
+      gap: 2rem;
+      z-index: 2000;
+
+      &.navbar__menu--open {
+        display: flex;
+      }
+
+      &-item {
+        font-size: 1.5rem;
       }
     }
   }
 
-  // Cart logo
-  > div > div:last-child {
+  // Cart + toggle
+  &__actions {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
 
-    img {
-      height: 25px;
-      width: auto;
-      cursor: pointer;
+    @include u.allMobile {
+      grid-column: 2;
+    }
+  }
+
+  &__cart img {
+    height: 25px;
+    width: auto;
+    cursor: pointer;
+    &:hover {
+      transform: scale();
+      scale: 1.2;
+    }
+  }
+
+  &__toggle {
+    background: none;
+    border: none;
+    color: #fff;
+    display: none;
+    cursor: pointer;
+
+    @include u.allMobile {
+      display: block;
+      position: relative;
+      z-index: 3000;
+    
     }
   }
 }
