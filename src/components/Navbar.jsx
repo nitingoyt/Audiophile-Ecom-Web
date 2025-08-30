@@ -1,46 +1,43 @@
 import React, { useState } from "react";
-import products from "../assets/assets";
-import { Menu, X } from "lucide-react"; // lucide icons
+import { Menu, X } from "lucide-react";
 
-const Navbar = () => {
+const Navbar = ({ logo, menuItems, cart }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="navbar">
-      <div className="navbar__container">
-        
-        {/* Logo */}
-        <div className="navbar__logo">
-          <img src={products.navbar.logo} alt="Logo" />
-        </div>
-
-        {/* Desktop Menu */}
-        <div className={`navbar__menu ${isOpen ? "navbar__menu--open" : ""}`}>
-          {products.navbar.menuItems.map((item, idx) => (
-            <p className="navbar__menu-item" key={idx}>
-              {item}
-            </p>
-          ))}
-        </div>
-
-        {/* Cart + Hamburger */}
-        <div className="navbar__actions">
-          {/* Cart Icon */}
-          <div className="navbar__cart">
-            <img src={products.navbar.cart} alt="Cart" />
+    <header className='header' >
+      <nav className="navbar container">
+        <div className="navbar__container">
+          <div className="navbar__logo">
+            <img src={logo} alt="Logo" />
           </div>
 
-          {/* Hamburger Menu */}
-          <button
-            className="navbar__toggle"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Desktop Menu */}
+          <div className={`navbar__menu ${isOpen ? "navbar__menu--open" : ""}`}>
+            {menuItems.map((item, idx) => (
+              <p className="navbar__menu-item" key={idx}>
+                {item}
+              </p>
+            ))}
+          </div>
+
+          <div className="navbar__actions">
+            <div className="navbar__cart">
+              <img src={cart} alt="Cart" />
+            </div>
+
+            {/* Ham Menu */}
+            <button
+              className="navbar__toggle"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

@@ -1,18 +1,21 @@
-@use "../globals" as gb;
+@use "../globals" as globals;
 @use "../utils" as u;
 
+.header {
+  background-color: globals.$secondary-color;
+}
+
 .navbar {
-  background-color: transparent;
-  padding: 1rem 2rem;
+  background-color: globals.$secondary-color;
   position: sticky;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 10;
 
   &__container {
     display: grid;
-    grid-template-columns: 35% 40% 25%;
+    grid-template-columns: 38% 42% 20%;
     align-items: center;
     padding: 1rem 0;
     max-width: 1440px;
@@ -34,7 +37,7 @@
   &__menu {
     display: flex;
     justify-content: center;
-    gap: 4rem;
+    gap: 2rem;
 
     @include u.tablet {
       gap: 1.5rem;
@@ -45,7 +48,7 @@
     }
 
     &-item {
-      font-size: 1rem; // base desktop size (~16px)
+      font-size: 1rem;
       letter-spacing: 1.5px;
       font-weight: 600;
       text-transform: uppercase;
@@ -54,7 +57,7 @@
       transition: color 0.3s ease;
 
       &:hover {
-        color: gb.$light-orange;
+        color: globals.$light-orange;
       }
     }
 
@@ -69,12 +72,18 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: gb.$secondary-color;
-      gap: 2rem;
-      z-index: 2000;
+      background: globals.$secondary-color;
+      gap: 1.5rem;
+      z-index: 15;
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
 
       &.navbar__menu--open {
         display: flex;
+        opacity: 1;
+        pointer-events: auto;
       }
 
       &-item {
@@ -99,10 +108,6 @@
     height: 25px;
     width: auto;
     cursor: pointer;
-    &:hover {
-      transform: scale();
-      scale: 1.2;
-    }
   }
 
   &__toggle {
@@ -115,8 +120,7 @@
     @include u.allMobile {
       display: block;
       position: relative;
-      z-index: 3000;
-    
+      z-index: 15;
     }
   }
 }
