@@ -41,6 +41,9 @@ const products = {
     heading2: {
       title: "Speakers",
     },
+    heading3: {
+      title: "Earphones",
+    },
   },
 
   hero: {

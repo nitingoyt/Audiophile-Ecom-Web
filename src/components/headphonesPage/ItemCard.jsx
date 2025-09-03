@@ -1,15 +1,15 @@
 import React from "react";
 
 const ItemCard = ({ name, description, image, newProduct, cta, layout = "normal" }) => {
-  // layout can be "normal" or "flip"
+  // layout "normal" or "flip"
   return (
-    <section className={`headphones container ${layout}`}>
-      <img src={image} alt={name} className="headphones_image" />
-      <div className="headphones__content">
-        {newProduct && <p className="headphones__new">New Product</p>}
+    <section className={`itemcard container ${layout}`}>
+      <img src={image} alt={name} className="itemcard_image" />
+      <div className="itemcard__content">
+        {newProduct && <p className="itemcard__new">New Product</p>}
         <h2>{name}</h2>
         <p>{description}</p>
-        <button className="headphones__cta">{cta}</button>
+        <button className="itemcard__cta">{cta}</button>
       </div>
     </section>
   );

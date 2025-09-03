@@ -2,12 +2,19 @@
 @use "../globals";
 
 .speaker2 {
-  position: relative;
-  border-radius: 8px;
   margin-top: 4rem;
-  padding: 6rem 5rem;
-  color: black;
-  overflow: hidden;
+
+  .speaker2__box {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 6rem 5rem;
+    color: black;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
   .speaker2__bgwrapper {
     position: absolute;
@@ -40,11 +47,9 @@
     .speaker2__cta {
       color: globals.$secondary-color;
       background-color: transparent;
-      outline: 1px solid globals.$secondary-color;
-      outline-color: #000;
+      border: 1px solid #000;
       padding: 1rem 2rem;
       width: 10rem;
-      border: none;
       cursor: pointer;
       font-size: globals.$fs-sm;
       font-weight: globals.$fw-bold;
@@ -60,18 +65,24 @@
 
   // Mobile 
   @include utils.allMobile {
-    padding: 3rem 2rem;
+    margin-top: 2.5rem;
+    .speaker2__box {
+      padding: 3rem 2rem;
+    }
 
     .speaker2__content {
       max-width: 100%;
       align-items: center;
       text-align: center;
+      gap: 0.5rem;
     }
   }
 
   // Tablet 
   @include utils.tablet {
-    padding: 4rem 3rem;
+    .speaker2__box {
+      padding: 4rem 3rem;
+    }
 
     .speaker2__content {
       max-width: 70%;
@@ -89,3 +100,4 @@
     }
   }
 }
+

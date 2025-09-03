@@ -2,16 +2,20 @@
 @use "../globals";
 
 .speaker {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  background-color: globals.$primary-color;
-  border-radius: 8px;
-  padding-top: 8rem;
-  margin-top: 4rem;
-  color: #fff;
-  overflow: hidden;
-  gap: 1.5rem;
+  margin-top: 7rem;
+
+  .speaker__box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.5rem;
+
+    background-color: globals.$primary-color;
+    border-radius: 8px;
+    padding-top: 4rem; 
+    color: #fff;
+    overflow: hidden;
+  }
 
   .speaker__image {
     max-width: 100%;
@@ -50,7 +54,7 @@
       font-size: globals.$fs-sm;
       font-weight: globals.$fw-bold;
       text-transform: uppercase;
-      transition: background 0.3s ease;
+      transition: background-color 0.3s ease;
 
       &:hover {
         background-color: #3c3c3c;
@@ -58,24 +62,28 @@
     }
   }
 
-  // Mobile 
+  // Mobile
   @include utils.allMobile {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 2rem;
+    margin-top: 4rem;
+    .speaker__box {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 2rem 1rem; 
+    }
 
     .speaker__image {
-      margin: 0 auto 2rem auto; 
+      margin: 0 auto 0rem auto;
       max-width: 70%;
-      order: -1; 
+      order: -1;
     }
 
     .speaker__content {
       align-items: center;
+      gap: 0rem;
 
       h2 {
         font-size: 2rem;
-        line-height: 1.2;
+        line-height: 40px;
       }
 
       p {
@@ -84,13 +92,15 @@
     }
   }
 
-  // Tablet 
+  // Tablet
   @include utils.tablet {
-    h2 {
-      font-size: 2.2rem;
-    }
-    p {
-      font-size: globals.$fs-sm;
+    .speaker__content {
+      h2 {
+        font-size: 2.2rem;
+      }
+      p {
+        font-size: globals.$fs-sm;
+      }
     }
   }
 }

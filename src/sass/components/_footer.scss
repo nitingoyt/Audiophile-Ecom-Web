@@ -4,7 +4,8 @@
 .footer {
   background-color: globals.$secondary-color;
   padding: 4rem 0 2rem;
-  margin-top: 4rem;
+
+  margin-top: 10rem;
   color: globals.$white;
   position: relative;
 
@@ -101,6 +102,8 @@
   }
 
   @include utils.allMobile {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
     .footer {
       padding: 3rem 1rem 2rem;
 
@@ -113,7 +116,7 @@
           "copy";
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 2rem;
+        gap: 1rem;
 
         &::before {
           content: "";

@@ -13,7 +13,7 @@ const Speakers = () => {
     <>
       <Navbar {...products.navbar} />
       <Header  {...products.header.heading2} />
-      <ItemCard {...products.speakers.item3} />
+      <ItemCard {...products.speakers.item3} layout='flip'/>
       <ItemCard {...products.speakers.item4} />
       <Category {...products.categories} />
 
