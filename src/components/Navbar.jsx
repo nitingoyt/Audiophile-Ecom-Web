@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = ({ logo, menuItems, cart }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,9 +16,9 @@ const Navbar = ({ logo, menuItems, cart }) => {
           {/* Desktop Menu */}
           <div className={`navbar__menu ${isOpen ? "navbar__menu--open" : ""}`}>
             {menuItems.map((item, idx) => (
-              <p className="navbar__menu-item" key={idx}>
+              <Link to={item} className="navbar__menu-item" key={idx}>
                 {item}
-              </p>
+              </Link>
             ))}
           </div>
 

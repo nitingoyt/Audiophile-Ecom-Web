@@ -29,7 +29,7 @@ const products = {
   navbar: {
     cart: cart_logo,
     logo: logo,
-    menuItems: ["HOME", "HEADPHONES", "SPEAKERS", "EARPHONES"],
+    menuItems: ["home", "headphones", "speakers", "earphones"],
   },
 
   header: {
