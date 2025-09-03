@@ -168,6 +168,9 @@ ul {
   cursor: pointer;
   transition: color 0.3s ease;
 }
+.navbar__menu-item.active {
+  color: #fbaf85;
+}
 .navbar__menu-item:hover {
   color: #fbaf85;
 }
@@ -849,6 +852,9 @@ section.hero .hero__cta:hover {
   text-transform: uppercase;
   cursor: pointer;
   transition: color 0.3s ease;
+}
+.footer__menu li .active {
+  color: #fbaf85;
 }
 .footer__menu li:hover {
   color: #d87d4a;

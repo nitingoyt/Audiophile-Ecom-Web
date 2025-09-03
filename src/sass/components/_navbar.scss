@@ -66,15 +66,17 @@
       cursor: pointer;
       transition: color 0.3s ease;
 
+      &.active {
+        color: globals.$light-orange;
+      }
+
       &:hover {
         color: globals.$light-orange;
       }
 
-    @include u.tablet {
-      font-size: 0.9rem;
-    }
-
-      
+      @include u.tablet {
+        font-size: 0.9rem;
+      }
     }
 
     // Mobile hidden

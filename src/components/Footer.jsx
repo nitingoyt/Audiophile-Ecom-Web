@@ -21,6 +21,7 @@ const Footer = ({ logo, description, menuItems, socialLinks, copyright }) => {
                 <li key={i}>
                   <NavLink
                     to={path}
+                    onClick={() => window.scrollTo(0, 0)}
                     className={({ isActive }) =>
                       `footer__menu-item ${isActive ? "active" : ""}`
                     }

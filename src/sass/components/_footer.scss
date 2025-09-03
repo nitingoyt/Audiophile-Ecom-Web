@@ -62,6 +62,10 @@
       cursor: pointer;
       transition: color 0.3s ease;
 
+      .active {
+        color: globals.$light-orange;
+      }
+
       &:hover {
         color: globals.$primary-color;
       }
