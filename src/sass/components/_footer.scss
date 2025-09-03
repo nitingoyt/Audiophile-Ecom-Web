@@ -1,0 +1,224 @@
+@use "../utils" as utils;
+@use "../globals" as globals;
+
+.footer {
+  background-color: globals.$secondary-color;
+  padding: 4rem 0 2rem;
+  margin-top: 4rem;
+  color: globals.$white;
+  position: relative;
+
+  &__inner {
+    display: grid;
+    grid-template-areas:
+      "logo nav"
+      "desc desc"
+      "copy socials";
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 100px;
+      height: 4px;
+      background-color: globals.$primary-color;
+      position: absolute;
+      top: 0;
+    }
+  }
+
+  &__logo {
+    grid-area: logo;
+
+    img {
+      width: 150px;
+    }
+  }
+
+  &__center {
+    grid-area: nav;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  &__menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      font-weight: globals.$fw-bold;
+      font-size: globals.$fs-sm;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: globals.$primary-color;
+      }
+    }
+  }
+
+  &__description {
+    grid-area: desc;
+    font-size: globals.$fs-sm;
+    color: globals.$light-gray;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  &__copyright {
+    grid-area: copy;
+    font-size: 0.85rem;
+    color: globals.$light-gray;
+    align-self: end;
+  }
+
+  &__socials {
+    grid-area: socials;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    align-self: end;
+
+    a img {
+      width: 24px;
+      height: 24px;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  @include utils.allMobile {
+    .footer {
+      padding: 3rem 1rem 2rem;
+
+      &__inner {
+        grid-template-areas:
+          "logo"
+          "nav"
+          "desc"
+          "socials"
+          "copy";
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+
+        &::before {
+          content: "";
+          display: block;
+          width: 100px;
+          height: 4px;
+          background-color: globals.$primary-color;
+          position: absolute;
+          top: 0;
+          justify-self: center;
+        }
+      }
+
+      &__logo {
+        justify-self: center;
+        img {
+          width: 120px;
+        }
+      }
+
+      &__center {
+        justify-content: center;
+      }
+
+      &__menu {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+        text-align: center;
+
+        li {
+          font-size: globals.$fs-sm;
+        }
+      }
+
+      &__description {
+        margin: 0 auto;
+        text-align: center;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        max-width: 90%;
+      }
+
+      &__socials {
+        justify-content: center;
+        gap: 1.2rem;
+        margin-top: 0.5rem;
+
+        a img {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      &__copyright {
+        text-align: center;
+        font-size: 0.8rem;
+        color: globals.$light-gray;
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  //  Tablet
+  @include utils.tablet {
+    &__inner {
+      grid-template-areas:
+        "logo nav"
+        "desc desc"
+        "socials socials"
+        "copy copy";
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &__center {
+      justify-content: flex-end;
+    }
+
+    &__socials {
+      justify-content: center;
+    }
+
+    &__copyright {
+      text-align: center;
+      margin-top: 1rem;
+    }
+  }
+
+  //  Small Desktop
+  @include utils.smallDesktop {
+    &__inner {
+      grid-template-areas:
+        "logo nav"
+        "desc desc"
+        "copy socials";
+      grid-template-columns: 1fr auto;
+    }
+
+    &__socials {
+      justify-content: flex-end;
+    }
+
+    &__copyright {
+      text-align: left;
+      margin-top: 0;
+    }
+  }
+}

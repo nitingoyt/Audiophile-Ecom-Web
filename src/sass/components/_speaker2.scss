@@ -3,37 +3,38 @@
 
 .speaker2 {
   position: relative;
-  //   border-radius: 8px;
-  padding-top: 4rem;
+  border-radius: 8px;
   margin-top: 4rem;
+  padding: 6rem 5rem;
   color: black;
-  // overflow: hidden;
+  overflow: hidden;
 
   .speaker2__bgwrapper {
     position: absolute;
-    top: 0;
+    inset: 0;
     z-index: 0;
 
     .speaker2__image {
-      max-width: 100%;
-      height: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
     }
   }
 
+  // text content
   .speaker2__content {
     position: relative;
+    z-index: 2;
     display: flex;
-    padding-left: 5rem;
     flex-direction: column;
-    gap: 2.5rem;
-    z-index: 3;
+    gap: 2rem;
+    max-width: 50%;
 
     h3 {
       font-size: 1.8rem;
       font-weight: globals.$fw-bold;
       text-transform: uppercase;
-      max-width: 80%;
-      line-height: 38px;
+      line-height: 1.4;
     }
 
     .speaker2__cta {
@@ -57,24 +58,34 @@
     }
   }
 
+  // Mobile 
   @include utils.allMobile {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 2rem;
-
-    .speaker2__image {
-      margin: 0 auto;
-      max-width: 70%;
-    }
+    padding: 3rem 2rem;
 
     .speaker2__content {
+      max-width: 100%;
       align-items: center;
+      text-align: center;
     }
   }
 
+  // Tablet 
   @include utils.tablet {
-    h2 {
-      font-size: 2.2rem;
+    padding: 4rem 3rem;
+
+    .speaker2__content {
+      max-width: 70%;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+    }
+  }
+
+  // Small desktop
+  @include utils.smallDesktop {
+    .speaker2__content {
+      max-width: 60%;
     }
   }
 }

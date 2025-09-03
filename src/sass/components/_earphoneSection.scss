@@ -1,0 +1,102 @@
+@use "../utils";
+@use "../globals";
+
+.home-earphones {
+  position: relative;
+  margin-top: 4rem;
+  color: black;
+  overflow: hidden;
+  padding: 0;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: stretch; 
+    gap: 2rem;
+  }
+
+  &__image-wrapper {
+    border-radius: 8px;
+    overflow: hidden; 
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 3rem;
+    border-radius: 8px;
+    background-color: #f1f1f1;
+    height: 100%;
+    text-align: center;
+
+    h3 {
+      font-size: 1.8rem;
+      font-weight: globals.$fw-bold;
+      text-transform: uppercase;
+      line-height: 2.4rem;
+    }
+  }
+
+  &__cta {
+    color: globals.$secondary-color;
+    background-color: transparent;
+    border: 1px solid globals.$secondary-color;
+    padding: 1rem 2rem;
+    width: fit-content;
+    cursor: pointer;
+    font-size: globals.$fs-sm;
+    font-weight: globals.$fw-bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #000;
+      color: #fff;
+    }
+  }
+
+  //  Mobile 
+  @include utils.allMobile {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    &__image-wrapper,
+    &__content {
+      width: 100%;
+      height: auto; 
+    }
+
+    &__image {
+      border-radius: 8px;
+      max-width: 100%;
+    }
+
+    &__content {
+      padding: 2rem;
+    }
+  }
+
+  // Tablet 
+  @include utils.tablet {
+    &__content {
+      gap: 2rem;
+      h3 {
+        font-size: 1.6rem;
+        line-height: 2rem;
+      }
+    }
+  }
+}

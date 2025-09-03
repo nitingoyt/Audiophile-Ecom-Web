@@ -1,0 +1,46 @@
+@use "./colors" as colors;
+@use "./typography" as typo;
+
+// Base button styles
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: typo.$fs-sm;
+  font-weight: typo.$fw-bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &--primary {
+    background-color: colors.$primary-color;
+    color: #fff;
+    letter-spacing: 1px;
+
+    &:hover {
+      background-color: colors.$light-orange;
+    }
+  }
+
+  &--dark {
+    background-color: #000;
+    color: #fff;
+    width: 10rem;
+
+    &:hover {
+      background-color: #3c3c3c;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: colors.$secondary-color;
+    outline: 1px solid #000;
+    width: 10rem;
+
+    &:hover {
+      background-color: #000;
+      color: #fff;
+    }
+  }
+}
