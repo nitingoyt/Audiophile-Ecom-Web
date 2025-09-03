@@ -16,6 +16,8 @@ import earphonesImg from "../assets/products_logo3.svg";
 // Speakers images
 import speaker1 from "../assets/image-speaker-zx9.png";
 import speaker2 from "../assets/image-speaker-zx7.png";
+import speaker3 from "../assets/image-zx9.png";
+import speaker4 from "../assets/image-zx7.png";
 
 // Earphones images
 import earphone1 from "../assets/image-earphones-yx1.png";
@@ -98,6 +100,29 @@ const products = {
       description:
         "Upgrade to premium speakers that are phenomenally built to deliver truly remarkable sound.",
       image: speaker2,
+      price: 2999,
+      cta: "See Product",
+      link: "/product/xx99-mark-ii",
+    },
+    item3: {
+      id: "ZX9",
+      name: "ZX9 spkears",
+      category: "speakers",
+      description:
+        "Upgrade your sound system with the all new ZX9 active speaker. It’s a bookshelf speaker system that offers truly wireless connectivity -- creating new possibilities for more pleasing and practical audio setups.",
+      image: speaker3,
+      price: 2999,
+      newProduct: true,
+      cta: "See Product",
+      link: "/product/xx99-mark-ii",
+    },
+    item4: {
+      id: "ZX7",
+      name: "ZX7 spkears",
+      category: "speakers",
+      description:
+        "Stream high quality sound wirelessly with minimal to no loss. The ZX7 speaker uses high-end audiophile components that represents the top of the line powered speakers for home or studio use.",
+      image: speaker4,
       price: 2999,
       cta: "See Product",
       link: "/product/xx99-mark-ii",

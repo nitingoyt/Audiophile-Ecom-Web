@@ -5,6 +5,7 @@ import Category from '../components/Category';
 import About from '../components/About';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import ItemCard from '../components/headphonesPage/ItemCard';
 
 
 const Speakers = () => {
@@ -12,6 +13,8 @@ const Speakers = () => {
     <>
       <Navbar {...products.navbar} />
       <Header  {...products.header.heading2} />
+      <ItemCard {...products.speakers.item3} />
+      <ItemCard {...products.speakers.item4} />
       <Category {...products.categories} />
 
       <About {...products.about} />

@@ -1,6 +1,6 @@
 import React from "react";
 
-const HeadphonesCard = ({ name, description, image, newProduct, cta, layout = "normal" }) => {
+const ItemCard = ({ name, description, image, newProduct, cta, layout = "normal" }) => {
   // layout can be "normal" or "flip"
   return (
     <section className={`headphones container ${layout}`}>
@@ -15,4 +15,4 @@ const HeadphonesCard = ({ name, description, image, newProduct, cta, layout = "n
   );
 };
 
-export default HeadphonesCard;
+export default ItemCard;

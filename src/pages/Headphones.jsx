@@ -5,16 +5,16 @@ import Category from "../components/Category";
 import About from "../components/About";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import HeadphonesCard from "../components/headphonesPage/HeadphonesCard";
+import ItemCard from "../components/headphonesPage/ItemCard";
 
 const Headphones = () => {
   return (
     <>
       <Navbar {...products.navbar} />
       <Header {...products.header.heading1} />
-      <HeadphonesCard {...products.headphones.item1} layout="normal"/>
-      <HeadphonesCard {...products.headphones.item2} layout="flip" />
-      <HeadphonesCard {...products.headphones.item3} />
+      <ItemCard {...products.headphones.item1} layout="normal"/>
+      <ItemCard {...products.headphones.item2} layout="flip" />
+      <ItemCard {...products.headphones.item3} />
 
       <Category {...products.categories} />
 
