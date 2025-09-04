@@ -81,7 +81,7 @@
   @include utils.allMobile {
     grid-template-columns: 1fr;
     text-align: center;
-    margin-top: 2rem;
+    margin-top: 3.2rem;
     gap: 1.5rem; 
 
     &.flip {
@@ -124,7 +124,7 @@
   // Tablet
   @include utils.tablet {
     gap: 2.5rem;
-    margin-top: 2.5rem;
+    margin-top: 3.2rem;
 
     .itemcard__content {
       h2 {
